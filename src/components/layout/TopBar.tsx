@@ -28,7 +28,7 @@ export default function TopBar() {
         <input
           type="text"
           placeholder="Search riders, passes, routes… (⌘K)"
-          className="w-full pl-9 pr-4 py-1.5 bg-bg-elevated border border-white/10 rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-green-cta/40"
+          className="w-full pl-9 pr-4 py-1.5 bg-bg-elevated border border-white/10 rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold/40"
         />
       </div>
 
@@ -40,7 +40,7 @@ export default function TopBar() {
             className={clsx(
               'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors',
               env === 'live'
-                ? 'bg-green-cta/10 border-green-cta/30 text-green-cta'
+                ? 'bg-gold/10 border-gold/30 text-gold'
                 : 'bg-warning/10 border-warning/30 text-warning'
             )}
           >
@@ -69,7 +69,7 @@ export default function TopBar() {
             onClick={() => setProfileOpen(o => !o)}
             className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors"
           >
-            <div className="w-7 h-7 rounded-full bg-green-cta/20 flex items-center justify-center text-green-cta text-xs font-bold">
+            <div className="w-7 h-7 rounded-full bg-gold/20 flex items-center justify-center text-gold text-xs font-bold">
               {staff?.name?.slice(0, 1) ?? 'A'}
             </div>
             <div className="hidden sm:block text-left">

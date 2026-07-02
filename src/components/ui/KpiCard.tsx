@@ -10,7 +10,7 @@ interface KpiCardProps {
   iconColor?: string
 }
 
-export function KpiCard({ label, value, delta, deltaLabel, Icon, iconColor = 'text-green-cta' }: KpiCardProps) {
+export function KpiCard({ label, value, delta, deltaLabel, Icon, iconColor = 'text-gold' }: KpiCardProps) {
   const positive = delta !== undefined && delta >= 0
   return (
     <div className="bg-bg-card rounded-xl p-4 flex flex-col gap-3 border border-white/5 hover:border-white/10 transition-colors">

@@ -6,12 +6,12 @@ import type { ActivityEvent } from '../types'
 import { clsx } from 'clsx'
 
 const EVENT_STYLES: Record<ActivityEvent['type'], { color: string; label: string }> = {
-  'pass.activated': { color: 'text-green-cta', label: 'pass.activated' },
-  'txn.success':    { color: 'text-green-cta', label: 'txn.success' },
-  'txn.failed':     { color: 'text-danger',    label: 'txn.failed' },
-  'rider.signup':   { color: 'text-gold',      label: 'rider.signup' },
-  'support.opened': { color: 'text-blue-400',  label: 'support.opened' },
-  'pass.expired':   { color: 'text-gray-400',  label: 'pass.expired' },
+  'pass.activated': { color: 'text-gold',       label: 'pass.activated' },
+  'txn.success':    { color: 'text-gold',       label: 'txn.success' },
+  'txn.failed':     { color: 'text-danger',     label: 'txn.failed' },
+  'rider.signup':   { color: 'text-gold-light', label: 'rider.signup' },
+  'support.opened': { color: 'text-blue-400',   label: 'support.opened' },
+  'pass.expired':   { color: 'text-gray-400',   label: 'pass.expired' },
 }
 
 function timeStr(iso: string) {
@@ -25,7 +25,7 @@ export default function Dashboard() {
     <div className="space-y-6">
       {/* KPI row */}
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-        <KpiCard label="Active Passes"      value="12,430" delta={3}   Icon={Ticket}           iconColor="text-green-cta" />
+        <KpiCard label="Active Passes"      value="12,430" delta={3}   Icon={Ticket}           iconColor="text-gold" />
         <KpiCard label="Revenue (24h)"      value="KES 487k" delta={8} Icon={DollarSign}       iconColor="text-gold" />
         <KpiCard label="New Riders"         value="312"    delta={12}  Icon={Users}            iconColor="text-blue-400" />
         <KpiCard label="Active Conductors"  value="28"     delta={-2}  Icon={Bus}              iconColor="text-orange-400" />
@@ -43,8 +43,8 @@ export default function Dashboard() {
               <p className="text-gray-500 text-xs mt-0.5">Stacked by gateway</p>
             </div>
             <div className="flex items-center gap-3 text-xs text-gray-400">
-              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-cta inline-block" />M-Pesa</span>
-              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-gold inline-block" />Stripe</span>
+              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-gold inline-block" />M-Pesa</span>
+              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-gold-light inline-block" />Stripe</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-400 inline-block" />PayPal</span>
             </div>
           </div>
@@ -52,15 +52,15 @@ export default function Dashboard() {
             <AreaChart data={REVENUE_30D} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="mpesa" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#22C55E" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#22C55E" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#D4A017" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="#D4A017" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <XAxis dataKey="day" tick={{ fill: '#6B7280', fontSize: 10 }} tickLine={false} axisLine={false} interval={6} />
               <YAxis tick={{ fill: '#6B7280', fontSize: 10 }} tickLine={false} axisLine={false} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
               <Tooltip {...CHART_TOOLTIP} formatter={(v: number) => `KES ${v.toLocaleString()}`} />
-              <Area type="monotone" dataKey="mpesa" stackId="1" stroke="#22C55E" fill="url(#mpesa)" strokeWidth={2} />
-              <Area type="monotone" dataKey="stripe" stackId="1" stroke="#D4AF37" fill="#D4AF37" fillOpacity={0.15} strokeWidth={2} />
+              <Area type="monotone" dataKey="mpesa" stackId="1" stroke="#D4A017" fill="url(#mpesa)" strokeWidth={2} />
+              <Area type="monotone" dataKey="stripe" stackId="1" stroke="#E8C766" fill="#E8C766" fillOpacity={0.15} strokeWidth={2} />
               <Area type="monotone" dataKey="paypal" stackId="1" stroke="#3B82F6" fill="#3B82F6" fillOpacity={0.15} strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
@@ -102,7 +102,7 @@ export default function Dashboard() {
               <XAxis type="number" tick={{ fill: '#6B7280', fontSize: 10 }} tickLine={false} axisLine={false} />
               <YAxis type="category" dataKey="route" tick={{ fill: '#9CA3AF', fontSize: 10 }} tickLine={false} axisLine={false} width={120} />
               <Tooltip {...CHART_TOOLTIP} formatter={(v: number) => [`${v} trips`, 'Trips']} />
-              <Bar dataKey="trips" fill="#22C55E" fillOpacity={0.85} radius={[0, 4, 4, 0]} />
+              <Bar dataKey="trips" fill="#D4A017" fillOpacity={0.85} radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -111,8 +111,8 @@ export default function Dashboard() {
         <div className="bg-bg-card border border-white/5 rounded-xl p-5 flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <p className="text-white text-sm font-medium">Live activity</p>
-            <span className="flex items-center gap-1.5 text-xs text-green-cta">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-cta animate-pulse" />
+            <span className="flex items-center gap-1.5 text-xs text-gold">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
               Live
             </span>
           </div>

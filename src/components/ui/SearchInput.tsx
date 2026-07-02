@@ -15,7 +15,7 @@ export function SearchInput({ value, onChange, placeholder = 'Search…' }: Sear
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className="pl-9 pr-4 py-2 bg-bg-elevated border border-white/10 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-green-cta/50 w-64"
+        className="pl-9 pr-4 py-2 bg-bg-elevated border border-white/10 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold/50 w-64"
       />
     </div>
   )

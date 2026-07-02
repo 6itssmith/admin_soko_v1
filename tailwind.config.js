@@ -5,15 +5,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: { primary: '#0A0A0A', secondary: '#121212', card: '#1F1F1F', elevated: '#2A2A2A' },
-        gold: { DEFAULT: '#D4AF37', light: '#E8CC6A' },
-        green: { cta: '#22C55E', dark: '#16A34A', light: '#4ADE80' },
-        danger: '#EF4444',
+        // Surfaces — black/white palette derived from soko-logo.jpeg
+        bg: {
+          primary:   '#0A0A0A', // app background
+          secondary: '#121212', // sidebars, top bar
+          card:      '#171717', // cards, modals
+          elevated:  '#222222', // inputs, chips
+        },
+        // Brand gold — extracted from logo (dominant non-monochrome: ~#D0A030)
+        gold: {
+          DEFAULT: '#D4A017', // primary brand gold
+          light:   '#E8C766', // hover / highlights
+          dark:    '#A8820E', // pressed / borders
+          ring:    '#B8902A', // for focus rings on dark
+        },
+        green: {
+          cta:   '#22C55E',
+          dark:  '#16A34A',
+          light: '#4ADE80',
+        },
+        danger:  '#EF4444',
         warning: '#F59E0B',
-        info: '#3B82F6',
+        info:    '#3B82F6',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        // Primary brand font
+        sans: ['Nunito', 'system-ui', 'sans-serif'],
+        heading: ['Nunito', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
     },

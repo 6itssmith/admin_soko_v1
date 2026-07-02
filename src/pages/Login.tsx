@@ -33,8 +33,8 @@ export default function Login() {
     <div className="min-h-screen bg-bg-primary flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 bg-green-cta rounded-xl flex items-center justify-center mb-4">
-            <Zap size={22} className="text-white" fill="white" />
+          <div className="w-12 h-12 bg-gold rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-gold/20">
+            <Zap size={22} className="text-bg-primary" fill="currentColor" />
           </div>
           <h1 className="text-white text-xl font-semibold">Soko Transit Admin</h1>
           <p className="text-gray-400 text-sm mt-1">Staff access only</p>
@@ -51,14 +51,14 @@ export default function Login() {
                   value={email}
                   onChange={e => { setEmail(e.target.value); setError('') }}
                   placeholder="you@sokotransit.com"
-                  className="w-full pl-9 pr-4 py-3 bg-bg-elevated border border-white/10 rounded-xl text-white text-sm placeholder-gray-500 focus:outline-none focus:border-green-cta/50"
+                  className="w-full pl-9 pr-4 py-3 bg-bg-elevated border border-white/10 rounded-xl text-white text-sm placeholder-gray-500 focus:outline-none focus:border-gold/50"
                 />
               </div>
               {error && <p className="text-danger text-xs mb-3">{error}</p>}
               <button
                 onClick={handleSend}
                 disabled={loading || !email.trim()}
-                className="w-full py-3 bg-green-cta hover:bg-green-dark disabled:opacity-40 text-white font-semibold rounded-xl text-sm transition-colors"
+                className="w-full py-3 bg-gold hover:bg-gold-dark disabled:opacity-40 text-bg-primary font-bold rounded-xl text-sm transition-colors"
               >
                 {loading ? 'Sending…' : 'Send OTP'}
               </button>
@@ -79,12 +79,12 @@ export default function Login() {
                 value={otp}
                 onChange={e => setOtp(e.target.value.replace(/\D/g, ''))}
                 placeholder="000000"
-                className="w-full px-4 py-3 bg-bg-elevated border border-white/10 rounded-xl text-white text-center text-2xl font-mono tracking-widest placeholder-gray-600 focus:outline-none focus:border-green-cta/50 mb-4"
+                className="w-full px-4 py-3 bg-bg-elevated border border-white/10 rounded-xl text-white text-center text-2xl font-mono tracking-widest placeholder-gray-600 focus:outline-none focus:border-gold/50 mb-4"
               />
               <button
                 onClick={handleVerify}
                 disabled={loading || otp.length < 6}
-                className="w-full py-3 bg-green-cta hover:bg-green-dark disabled:opacity-40 text-white font-semibold rounded-xl text-sm transition-colors"
+                className="w-full py-3 bg-gold hover:bg-gold-dark disabled:opacity-40 text-bg-primary font-bold rounded-xl text-sm transition-colors"
               >
                 {loading ? 'Verifying…' : 'Sign in'}
               </button>

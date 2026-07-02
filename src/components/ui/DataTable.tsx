@@ -47,8 +47,8 @@ export function DataTable<T>({ columns, data, rowKey, onRowClick, emptyMessage =
                   {col.header}
                   {col.sortable && (
                     <span className="flex flex-col -space-y-1">
-                      <ChevronUp size={10} className={sortKey === col.key && sortDir === 'asc' ? 'text-green-cta' : 'text-gray-600'} />
-                      <ChevronDown size={10} className={sortKey === col.key && sortDir === 'desc' ? 'text-green-cta' : 'text-gray-600'} />
+                      <ChevronUp size={10} className={sortKey === col.key && sortDir === 'asc' ? 'text-gold' : 'text-gray-600'} />
+                      <ChevronDown size={10} className={sortKey === col.key && sortDir === 'desc' ? 'text-gold' : 'text-gray-600'} />
                     </span>
                   )}
                 </span>

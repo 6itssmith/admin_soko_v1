@@ -32,8 +32,8 @@ export default function Sidebar() {
     )}>
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-4 py-4 border-b border-white/5 min-h-[57px]">
-        <div className="w-7 h-7 bg-green-cta rounded-lg flex items-center justify-center flex-shrink-0">
-          <Zap size={14} className="text-white" fill="white" />
+        <div className="w-7 h-7 bg-gold rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm shadow-gold/20">
+          <Zap size={14} className="text-bg-primary" fill="currentColor" />
         </div>
         {!sidebarCollapsed && (
           <div className="overflow-hidden">
@@ -53,7 +53,7 @@ export default function Sidebar() {
             className={({ isActive }) => clsx(
               'flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors group relative',
               isActive
-                ? 'bg-green-cta/10 text-green-cta'
+                ? 'bg-gold/10 text-gold'
                 : 'text-gray-400 hover:text-white hover:bg-white/5'
             )}
             title={sidebarCollapsed ? label : undefined}
