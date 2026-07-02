@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  body { margin: 0; background: #0A0A0A; color: #fff; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3A3A3A; }
+}
+
+@layer utilities {
+  .table-row-hover:hover td { background: rgba(255,255,255,0.03); }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+}
