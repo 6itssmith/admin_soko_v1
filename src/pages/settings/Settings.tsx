@@ -26,9 +26,9 @@ function Toggle({ enabled, onChange }: { enabled: boolean; onChange: (v: boolean
 
 function Row({ label, children, sub }: { label: string; sub?: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between py-4 border-b border-white/5 last:border-0 gap-4">
+    <div className="flex items-center justify-between py-4 border-b border-[var(--border)] last:border-0 gap-4">
       <div>
-        <p className="text-white text-sm">{label}</p>
+        <p className="text-[var(--text-primary)] text-sm">{label}</p>
         {sub && <p className="text-gray-500 text-xs mt-0.5">{sub}</p>}
       </div>
       <div className="flex-shrink-0">{children}</div>
@@ -44,7 +44,7 @@ function NumberInput({ value, onChange, prefix }: { value: number; onChange: (v:
         type="number"
         value={value}
         onChange={e => onChange(Number(e.target.value))}
-        className="w-24 px-3 py-1.5 bg-bg-elevated border border-white/10 rounded-lg text-white text-sm text-right focus:outline-none focus:border-green-cta/40"
+        className="w-24 px-3 py-1.5 bg-[var(--bg-elevated)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm text-right focus:outline-none focus:border-green-cta/40"
       />
     </div>
   )
@@ -84,7 +84,7 @@ export default function Settings() {
             <button key={s.id} onClick={() => setSection(s.id)}
               className={clsx(
                 'px-3 py-2 rounded-lg text-sm font-medium text-left whitespace-nowrap transition-colors',
-                section === s.id ? 'bg-green-cta/10 text-green-cta' : 'text-gray-400 hover:text-white hover:bg-bg-elevated'
+                section === s.id ? 'bg-green-cta/10 text-green-cta' : 'text-gray-400 hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
               )}>
               {s.label}
             </button>
@@ -92,10 +92,10 @@ export default function Settings() {
         </div>
 
         {/* Content */}
-        <div className="flex-1 bg-bg-card border border-white/5 rounded-xl px-5">
+        <div className="flex-1 bg-[var(--bg-card)] border border-[var(--border)] rounded-xl px-5">
           {section === 'plans' && (
             <div>
-              <h3 className="text-white text-sm font-semibold pt-5 pb-2">Pass plan multipliers</h3>
+              <h3 className="text-[var(--text-primary)] text-sm font-semibold pt-5 pb-2">Pass plan multipliers</h3>
               <p className="text-gray-500 text-xs mb-2">Price = single-trip fare × multiplier</p>
               <Row label="Daily" sub="trips per day × multiplier"><NumberInput value={dailyMult} onChange={setDailyMult} prefix="×" /></Row>
               <Row label="Weekly" sub="typically 6 trips (3 per day, 2 days)"><NumberInput value={weeklyMult} onChange={setWeeklyMult} prefix="×" /></Row>
@@ -107,7 +107,7 @@ export default function Settings() {
 
           {section === 'loyalty' && (
             <div>
-              <h3 className="text-white text-sm font-semibold pt-5 pb-4">Loyalty formula</h3>
+              <h3 className="text-[var(--text-primary)] text-sm font-semibold pt-5 pb-4">Loyalty formula</h3>
               <Row label="Points per KES spent" sub="loyaltyPoints = floor(amount ÷ divisor)">
                 <NumberInput value={loyaltyDiv} onChange={setLoyaltyDiv} prefix="÷" />
               </Row>
@@ -120,12 +120,12 @@ export default function Settings() {
 
           {section === 'gateways' && (
             <div>
-              <h3 className="text-white text-sm font-semibold pt-5 pb-4">Payment gateways</h3>
+              <h3 className="text-[var(--text-primary)] text-sm font-semibold pt-5 pb-4">Payment gateways</h3>
               <Row label="M-Pesa (Daraja)" sub="Safaricom STK Push · Paybill/Till"><Toggle enabled={mpesaOn} onChange={setMpesaOn} /></Row>
               {mpesaOn && (
                 <Row label="M-Pesa shortcode / Till">
                   <input value={mpesaShortcode} onChange={e => setMpesaShortcode(e.target.value)}
-                    className="w-32 px-3 py-1.5 bg-bg-elevated border border-white/10 rounded-lg text-white text-sm font-mono focus:outline-none focus:border-green-cta/40" />
+                    className="w-32 px-3 py-1.5 bg-[var(--bg-elevated)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm font-mono focus:outline-none focus:border-green-cta/40" />
                 </Row>
               )}
               <Row label="Stripe" sub="Card payments"><Toggle enabled={stripeOn} onChange={setStripeOn} /></Row>
@@ -136,12 +136,12 @@ export default function Settings() {
 
           {section === 'branding' && (
             <div>
-              <h3 className="text-white text-sm font-semibold pt-5 pb-4">Branding</h3>
+              <h3 className="text-[var(--text-primary)] text-sm font-semibold pt-5 pb-4">Branding</h3>
               <Row label="Primary accent colour" sub="Green CTA (#22C55E)">
-                <input type="color" defaultValue="#22C55E" className="w-10 h-8 rounded cursor-pointer bg-transparent border border-white/10" />
+                <input type="color" defaultValue="#22C55E" className="w-10 h-8 rounded cursor-pointer bg-transparent border border-[var(--border)]" />
               </Row>
               <Row label="Gold accent" sub="#D4AF37">
-                <input type="color" defaultValue="#D4AF37" className="w-10 h-8 rounded cursor-pointer bg-transparent border border-white/10" />
+                <input type="color" defaultValue="#D4AF37" className="w-10 h-8 rounded cursor-pointer bg-transparent border border-[var(--border)]" />
               </Row>
               <Row label="Logo" sub="PNG · SVG · max 2MB">
                 <Button size="sm">Upload</Button>
@@ -155,7 +155,7 @@ export default function Settings() {
 
           {section === 'features' && (
             <div>
-              <h3 className="text-white text-sm font-semibold pt-5 pb-4">Feature flags</h3>
+              <h3 className="text-[var(--text-primary)] text-sm font-semibold pt-5 pb-4">Feature flags</h3>
               <Row label="AI chat" sub="In-app rider support chatbot"><Toggle enabled={aiChat} onChange={setAiChat} /></Row>
               <Row label="Google Sign-In" sub="OAuth2 on auth screen"><Toggle enabled={googleSignIn} onChange={setGoogleSignIn} /></Row>
               <Row label="Operator modal" sub="Conductor login entry on Home screen"><Toggle enabled={operatorModal} onChange={setOperatorModal} /></Row>
@@ -165,11 +165,11 @@ export default function Settings() {
 
           {section === 'roles' && (
             <div className="py-5">
-              <h3 className="text-white text-sm font-semibold mb-4">Role permission matrix</h3>
+              <h3 className="text-[var(--text-primary)] text-sm font-semibold mb-4">Role permission matrix</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b border-white/10">
+                    <tr className="border-b border-[var(--border)]">
                       <th className="text-left py-2 pr-4 text-gray-400 font-medium">Permission</th>
                       {['super_admin','ops','finance','support','analyst'].map(r => (
                         <th key={r} className="text-center py-2 px-2 text-gray-400 font-medium capitalize">{r.replace('_','\n')}</th>
@@ -186,7 +186,7 @@ export default function Settings() {
                       { perm: 'View reports', roles: [true, true, true, false, true] },
                       { perm: 'Export data', roles: [true, true, true, false, true] },
                     ].map(({ perm, roles }) => (
-                      <tr key={perm} className="border-b border-white/5">
+                      <tr key={perm} className="border-b border-[var(--border)]">
                         <td className="py-2.5 pr-4 text-gray-300">{perm}</td>
                         {roles.map((allowed, i) => (
                           <td key={i} className="text-center py-2.5 px-2">

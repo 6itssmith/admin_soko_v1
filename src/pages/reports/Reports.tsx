@@ -5,14 +5,14 @@ import { PageHeader } from '../../components/ui/PageHeader'
 import { Button } from '../../components/ui/Button'
 import { REVENUE_30D, TRIPS_BY_ROUTE, PASS_MIX } from '../../utils/mockData'
 
-const TOOLTIP = { contentStyle: { background: '#1F1F1F', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 12 }, labelStyle: { color: '#9CA3AF' }, itemStyle: { color: '#fff' } }
+const TOOLTIP = { contentStyle: { background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12 }, labelStyle: { color: '#9CA3AF' }, itemStyle: { color: '#fff' } }
 
 function Card({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
-    <div className="bg-bg-card border border-white/5 rounded-xl p-5">
+    <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-4 md:p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <p className="text-white text-sm font-medium">{title}</p>
+          <p className="text-[var(--text-primary)] text-sm font-medium">{title}</p>
           {sub && <p className="text-gray-500 text-xs mt-0.5">{sub}</p>}
         </div>
         <Button size="sm"><Download size={12} /> CSV</Button>
@@ -69,7 +69,7 @@ export default function Reports() {
                   <Pie data={PASS_MIX} cx="50%" cy="50%" innerRadius={45} outerRadius={72} dataKey="value" paddingAngle={3}>
                     {PASS_MIX.map((e, i) => <Cell key={i} fill={e.color} />)}
                   </Pie>
-                  <Tooltip contentStyle={{ background: '#1F1F1F', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 12 }} formatter={(v: number) => `${v}%`} />
+                  <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12 }} formatter={(v: number) => `${v}%`} />
                 </PieChart>
               </ResponsiveContainer>
               <div className="space-y-3">
@@ -79,7 +79,7 @@ export default function Reports() {
                       <span className="w-2 h-2 rounded-full" style={{ background: p.color }} />
                       <span className="text-gray-400 text-xs">{p.name}</span>
                     </div>
-                    <p className="text-white text-lg font-semibold ml-4">{p.value}%</p>
+                    <p className="text-[var(--text-primary)] text-lg font-semibold ml-4">{p.value}%</p>
                   </div>
                 ))}
               </div>
@@ -99,15 +99,15 @@ export default function Reports() {
             ].map((c, i) => (
               <div key={c.name} className="flex items-center gap-3">
                 <span className="text-gray-600 text-sm w-5 text-right">{i + 1}</span>
-                <div className="w-7 h-7 rounded-full bg-bg-elevated flex items-center justify-center text-white text-xs">{c.name.slice(0, 1)}</div>
+                <div className="w-7 h-7 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-primary)] text-xs">{c.name.slice(0, 1)}</div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-white text-xs font-medium">{c.name}</p>
-                  <div className="w-full bg-bg-elevated rounded-full h-1 mt-1 overflow-hidden">
+                  <p className="text-[var(--text-primary)] text-xs font-medium">{c.name}</p>
+                  <div className="w-full bg-[var(--bg-elevated)] rounded-full h-1 mt-1 overflow-hidden">
                     <div className="h-full bg-green-cta rounded-full" style={{ width: `${(c.scans / 900) * 100}%` }} />
                   </div>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <p className="text-white text-xs font-medium">{c.scans}</p>
+                  <p className="text-[var(--text-primary)] text-xs font-medium">{c.scans}</p>
                   <p className="text-gray-500 text-[10px]">KES {c.fare.toLocaleString()}</p>
                 </div>
               </div>

@@ -21,17 +21,17 @@ export default function RiderDetail() {
 
   const passColumns = [
     { key: 'code', header: 'Pass code', render: (p: Pass) => <span className="font-mono text-xs text-gray-300">{p.passCode.slice(0, 22)}…</span> },
-    { key: 'route', header: 'Route', render: (p: Pass) => <span className="text-white text-xs">{p.routeName}</span> },
+    { key: 'route', header: 'Route', render: (p: Pass) => <span className="text-[var(--text-primary)] text-xs">{p.routeName}</span> },
     { key: 'plan', header: 'Plan', render: (p: Pass) => <Badge label={p.plan} variant="blue" /> },
-    { key: 'trips', header: 'Trips left', render: (p: Pass) => <span className="text-xs text-white">{p.tripsLeft}/{p.totalTrips}</span> },
+    { key: 'trips', header: 'Trips left', render: (p: Pass) => <span className="text-xs text-[var(--text-primary)]">{p.tripsLeft}/{p.totalTrips}</span> },
     { key: 'status', header: 'Status', render: (p: Pass) => <Badge label={p.status} variant={p.status === 'active' ? 'green' : p.status === 'expired' ? 'gray' : 'red'} /> },
     { key: 'expires', header: 'Expires', render: (p: Pass) => <span className="text-gray-400 text-xs">{new Date(p.expiresAt).toLocaleDateString('en-KE')}</span> },
   ]
 
   const txColumns = [
-    { key: 'desc', header: 'Description', render: (t: Transaction) => <span className="text-white text-xs">{t.description}</span> },
+    { key: 'desc', header: 'Description', render: (t: Transaction) => <span className="text-[var(--text-primary)] text-xs">{t.description}</span> },
     { key: 'amount', header: 'Amount', render: (t: Transaction) => (
-      <span className={`text-xs font-medium ${t.type === 'credit' ? 'text-green-cta' : 'text-white'}`}>
+      <span className={`text-xs font-medium ${t.type === 'credit' ? 'text-green-cta' : 'text-[var(--text-primary)]'}`}>
         {t.type === 'credit' ? '+' : '−'}KES {t.amount.toLocaleString()}
       </span>
     )},
@@ -45,12 +45,12 @@ export default function RiderDetail() {
   return (
     <div>
       {/* Back */}
-      <button onClick={() => navigate('/admin/riders')} className="flex items-center gap-1.5 text-gray-400 hover:text-white text-sm mb-5 transition-colors">
+      <button onClick={() => navigate('/admin/riders')} className="flex items-center gap-1.5 text-gray-400 hover:text-[var(--text-primary)] text-sm mb-5 transition-colors">
         <ChevronLeft size={16} /> Riders
       </button>
 
       {/* Header */}
-      <div className="bg-bg-card border border-white/5 rounded-xl p-5 mb-4">
+      <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-5 mb-4">
         <div className="flex flex-wrap items-start gap-4 justify-between">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-green-cta/15 flex items-center justify-center text-green-cta text-xl font-bold">
@@ -58,7 +58,7 @@ export default function RiderDetail() {
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-white text-lg font-semibold">{rider.name}</h1>
+                <h1 className="text-[var(--text-primary)] text-lg font-semibold">{rider.name}</h1>
                 <Badge label={rider.status} variant={rider.status === 'active' ? 'green' : 'red'} dot />
               </div>
               <p className="text-gray-400 text-sm mt-0.5">{rider.email} · {rider.phone}</p>
@@ -77,10 +77,10 @@ export default function RiderDetail() {
         </div>
 
         {/* Wallet snapshot */}
-        <div className="mt-4 grid grid-cols-3 gap-3 pt-4 border-t border-white/5">
+        <div className="mt-4 grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border)]">
           <div>
             <p className="text-gray-500 text-xs">Wallet balance</p>
-            <p className="text-white text-base font-semibold mt-0.5">KES {rider.walletBalance.toLocaleString()}</p>
+            <p className="text-[var(--text-primary)] text-base font-semibold mt-0.5">KES {rider.walletBalance.toLocaleString()}</p>
           </div>
           <div>
             <p className="text-gray-500 text-xs">Loyalty points</p>
@@ -94,13 +94,13 @@ export default function RiderDetail() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 mb-4 overflow-x-auto border-b border-white/5 pb-0">
+      <div className="flex gap-1 mb-4 overflow-x-auto border-b border-[var(--border)] pb-0">
         {TABS.map(t => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={`px-4 py-2.5 text-sm font-medium capitalize whitespace-nowrap border-b-2 transition-colors ${
-              tab === t ? 'text-green-cta border-green-cta' : 'text-gray-400 border-transparent hover:text-white'
+              tab === t ? 'text-green-cta border-green-cta' : 'text-gray-400 border-transparent hover:text-[var(--text-primary)]'
             }`}
           >
             {t}
@@ -109,18 +109,18 @@ export default function RiderDetail() {
       </div>
 
       {/* Tab content */}
-      <div className="bg-bg-card border border-white/5 rounded-xl">
+      <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl">
         {tab === 'overview' && (
           <div className="p-5">
             <p className="text-gray-400 text-sm">Recent activity and account summary for {rider.name}.</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="bg-bg-elevated rounded-xl p-4">
+              <div className="bg-[var(--bg-elevated)] rounded-xl p-4">
                 <p className="text-gray-400 text-xs mb-1">Last seen</p>
-                <p className="text-white text-sm">{new Date(rider.lastSeenAt).toLocaleString('en-KE')}</p>
+                <p className="text-[var(--text-primary)] text-sm">{new Date(rider.lastSeenAt).toLocaleString('en-KE')}</p>
               </div>
-              <div className="bg-bg-elevated rounded-xl p-4">
+              <div className="bg-[var(--bg-elevated)] rounded-xl p-4">
                 <p className="text-gray-400 text-xs mb-1">Verification</p>
-                <p className="text-white text-sm">
+                <p className="text-[var(--text-primary)] text-sm">
                   Email {rider.emailVerified ? '✓' : '✗'} · Phone {rider.phoneVerified ? '✓' : '✗'}
                 </p>
               </div>
@@ -132,10 +132,10 @@ export default function RiderDetail() {
         )}
         {tab === 'wallet' && (
           <>
-            <div className="p-5 border-b border-white/5 flex items-center justify-between">
+            <div className="p-5 border-b border-[var(--border)] flex items-center justify-between">
               <div>
                 <p className="text-gray-400 text-xs">Current balance</p>
-                <p className="text-white text-2xl font-semibold">KES {rider.walletBalance.toLocaleString()}</p>
+                <p className="text-[var(--text-primary)] text-2xl font-semibold">KES {rider.walletBalance.toLocaleString()}</p>
               </div>
               <Button variant="danger" size="sm"><Wallet size={13} /> Refund wallet</Button>
             </div>

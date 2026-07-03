@@ -26,7 +26,7 @@ export default function Routes() {
         <SearchInput value={search} onChange={setSearch} placeholder="Route name or city…" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
         {filtered.map(r => <RouteCard key={r.id} route={r} />)}
       </div>
     </div>
@@ -41,10 +41,10 @@ function RouteCard({ route }: { route: Route }) {
   ]
 
   return (
-    <div className="bg-bg-card border border-white/5 rounded-xl p-4 hover:border-white/10 transition-colors">
+    <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-4 hover:border-[var(--border)] transition-colors">
       <div className="flex items-start justify-between mb-3">
         <div>
-          <h3 className="text-white text-sm font-semibold">{route.name}</h3>
+          <h3 className="text-[var(--text-primary)] text-sm font-semibold">{route.name}</h3>
           <p className="text-gray-500 text-xs mt-0.5">{route.from} → {route.to}</p>
         </div>
         <Badge label={route.status} variant={route.status === 'active' ? 'green' : 'gray'} dot />
@@ -56,9 +56,9 @@ function RouteCard({ route }: { route: Route }) {
           { label: 'Distance', value: route.distance },
           { label: 'Trips today', value: route.totalTripsToday.toLocaleString() },
         ].map(({ label, value }) => (
-          <div key={label} className="bg-bg-elevated rounded-lg p-2">
+          <div key={label} className="bg-[var(--bg-elevated)] rounded-lg p-2">
             <p className="text-gray-500 text-[10px]">{label}</p>
-            <p className="text-white text-xs font-medium mt-0.5">{value}</p>
+            <p className="text-[var(--text-primary)] text-xs font-medium mt-0.5">{value}</p>
           </div>
         ))}
       </div>
@@ -77,7 +77,7 @@ function RouteCard({ route }: { route: Route }) {
         ))}
       </div>
 
-      <div className="flex gap-2 pt-3 border-t border-white/5">
+      <div className="flex gap-2 pt-3 border-t border-[var(--border)]">
         <Button size="sm" variant="secondary" className="flex-1 justify-center"><Edit2 size={12} /> Edit</Button>
         <Button size="sm" variant={route.status === 'active' ? 'danger' : 'secondary'} className="flex-1 justify-center">
           <Power size={12} /> {route.status === 'active' ? 'Disable' : 'Enable'}
